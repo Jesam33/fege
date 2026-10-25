@@ -6,7 +6,7 @@ import Image from "next/image";
 const ALL_PRODUCTS = [
   { id: "n-track-pink", name: "FEGE Originals Track — Pink", price: 99, imageUrl: "/images/pink-track.png", category: "Tracksuits", href: "/collection" },
   { id: "n-track-white", name: "FEGE Originals Track — White", price: 99, imageUrl: "/images/track-white.png", category: "Tracksuits", href: "/collection" },
-  { id: "n-sweat-jacket", name: "FEGE Sweat Jacket (Female)", price: 45, imageUrl: "/images/sweat-jacket.png", category: "Outerwear", href: "/collection" },
+  { id: "n-sweat-jacket", name: "FEGE Sweat Jacket — Black / Burgundy (Men & Women)", price: 60, imageUrl: "/images/sweat-jacket-women.jpeg", category: "Outerwear", href: "/collection" },
   { id: "n-pamutation-tee", name: "Pamutation “No Light Today” Tee", price: 40, imageUrl: "/images/permutation.png", category: "Tops", href: "/collection" },
   { id: "n-jesus-piece", name: "The Jesus Piece Tank", price: 60, imageUrl: "/images/jesus-tank.png", category: "Tops", href: "/collection" },
   { id: "n-fege-shirt", name: "FEGE Originals Collar Shirt", price: 40, imageUrl: "/images/fege-shirt.png", category: "Tops", href: "/collection" },

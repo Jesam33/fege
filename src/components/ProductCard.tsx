@@ -3,6 +3,13 @@ import { useState } from "react";
 import Image from "next/image";
 import { useCart } from "@/context/CartContext";
 
+export interface ProductVariant {
+  label: string;
+  swatch: string;
+  imageUrl: string;
+  imagePosition?: string;
+}
+
 interface ProductCardProps {
   id: string;
   name: string;
@@ -11,18 +18,27 @@ interface ProductCardProps {
   isSoldOut?: boolean;
   isNew?: boolean;
   imagePosition?: string;
+  variants?: ProductVariant[];
 }
 
-export default function ProductCard({ id, name, price, imageUrl, isSoldOut = false, isNew = false, imagePosition }: ProductCardProps) {
+export default function ProductCard({ id, name, price, imageUrl: baseImageUrl, isSoldOut = false, isNew = false, imagePosition: baseImagePosition, variants }: ProductCardProps) {
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
+  const [variantIndex, setVariantIndex] = useState(0);
   const { addToCart, setIsCartOpen } = useCart();
+
+  const variant = variants?.[variantIndex];
+  const imageUrl = variant ? variant.imageUrl : baseImageUrl;
+  const imagePosition = variant ? variant.imagePosition : baseImagePosition;
 
   const increase = () => setQuantity((q) => q + 1);
   const decrease = () => setQuantity((q) => (q > 1 ? q - 1 : 1));
 
   const handleAddToCart = () => {
-    addToCart({ id, name, price, imageUrl }, quantity);
+    // Each variant is its own cart line so colours/fits don't merge
+    const cartId = variant ? `${id}-${variant.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}` : id;
+    const cartName = variant ? `${name} — ${variant.label}` : name;
+    addToCart({ id: cartId, name: cartName, price, imageUrl }, quantity);
     setAdded(true);
     setTimeout(() => setAdded(false), 1800);
   };
@@ -53,12 +69,13 @@ export default function ProductCard({ id, name, price, imageUrl, isSoldOut = fal
 
         {imageUrl ? (
           <Image
+            key={imageUrl}
             src={imageUrl}
             alt={name}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
             style={imagePosition ? { objectPosition: imagePosition } : undefined}
-            className="object-cover transition-transform duration-700 group-hover:scale-105"
+            className={`object-cover transition-transform duration-700 group-hover:scale-105 ${variants ? "animate-variant-in" : ""}`}
           />
         ) : (
           <div className="absolute inset-0 bg-neutral-950 flex flex-col justify-between p-6 overflow-hidden select-none">
@@ -84,6 +101,27 @@ export default function ProductCard({ id, name, price, imageUrl, isSoldOut = fal
           <span className="text-base font-bold text-primary font-mono shrink-0">₦{price}K</span>
         </div>
         
+        {variants && (
+          <div className="flex flex-col gap-2">
+            <span className="text-xs text-muted uppercase tracking-wider font-bold font-mono">
+              COLOUR: <span className="text-white">{variant?.label}</span>
+            </span>
+            <div className="flex flex-wrap gap-2">
+              {variants.map((v, i) => (
+                <button
+                  key={v.label}
+                  onClick={() => setVariantIndex(i)}
+                  title={v.label}
+                  aria-label={v.label}
+                  aria-pressed={i === variantIndex}
+                  className={`w-7 h-7 rounded-full border-2 transition-all duration-300 hover:scale-110 ${i === variantIndex ? "border-primary scale-110 shadow-[0_0_12px_rgba(217,4,41,0.5)]" : "border-white/20"}`}
+                  style={{ background: v.swatch }}
+                />
+              ))}
+            </div>
+          </div>
+        )}
+
         {!isSoldOut ? (
           <>
             <div className="flex items-center gap-4">

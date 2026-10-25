@@ -5,6 +5,7 @@ import Image from "next/image";
 import ProductCard from "@/components/ProductCard";
 import Reveal from "@/components/Reveal";
 import { useCart } from "@/context/CartContext";
+import { SWEAT_JACKET, SWEAT_JACKET_VARIANTS } from "@/data/sweatJacket";
 
 const TRACK_COLOURWAYS = [
   {
@@ -30,7 +31,7 @@ const TRACK_COLOURWAYS = [
 ];
 
 const MORE_NEW = [
-  { id: "n-sweat-jacket", name: "FEGE Sweat Jacket (Female)", price: 45, imageUrl: "/images/sweat-jacket.png" },
+  { ...SWEAT_JACKET, variants: SWEAT_JACKET_VARIANTS },
   { id: "n-pamutation-tee", name: "Pamutation “No Light Today” Tee", price: 40, imageUrl: "/images/permutation.png", imagePosition: "center top" },
   { id: "n-jesus-piece", name: "The Jesus Piece Tank", price: 60, imageUrl: "/images/jesus-tank.png", imagePosition: "left center" },
 ];
