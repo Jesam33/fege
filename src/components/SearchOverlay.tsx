@@ -4,14 +4,18 @@ import Link from "next/link";
 import Image from "next/image";
 
 const ALL_PRODUCTS = [
+  { id: "n-pinstripe-shirt", name: "FEGE Originals Pinstripe Shirt — Red", price: 65, imageUrl: "/images/pinstripe-shirt-red.png", category: "Tops", href: "/collection" },
+  { id: "n-eclipse-shirt", name: "FEGE Originals “Eclipse” Shirt — Black", price: 60, imageUrl: "/images/eclipse-shirt-black.png", category: "Tops", href: "/collection" },
+  { id: "n-rising-sun-shirt", name: "FEGE Originals “Rising Sun” Shirt — White", price: 60, imageUrl: "/images/rising-sun-shirt-white.png", category: "Tops", href: "/collection" },
+  { id: "n-sakura-shirt", name: "FEGE Originals “Sakura” Shirt — White", price: 60, imageUrl: "/images/sakura-shirt-white.png", category: "Tops", href: "/collection" },
   { id: "n-track-pink", name: "FEGE Originals Track — Pink", price: 99, imageUrl: "/images/pink-track.png", category: "Tracksuits", href: "/collection" },
   { id: "n-track-white", name: "FEGE Originals Track — White", price: 99, imageUrl: "/images/track-white.png", category: "Tracksuits", href: "/collection" },
   { id: "n-sweat-jacket", name: "FEGE Sweat Jacket — Black / Burgundy (Men & Women)", price: 60, imageUrl: "/images/sweat-jacket-women.jpeg", category: "Outerwear", href: "/collection" },
-  { id: "n-pamutation-tee", name: "Pamutation “No Light Today” Tee", price: 40, imageUrl: "/images/permutation.png", category: "Tops", href: "/collection" },
+  { id: "n-pamutation-tee", name: "Pamutation “No Light Today” Tee", price: 55, imageUrl: "/images/permutation.png", category: "Tops", href: "/collection" },
   { id: "n-jesus-piece", name: "The Jesus Piece Tank", price: 60, imageUrl: "/images/jesus-tank.png", category: "Tops", href: "/collection" },
   { id: "n-fege-shirt", name: "FEGE Originals Collar Shirt", price: 40, imageUrl: "/images/fege-shirt.png", category: "Tops", href: "/collection" },
   { id: "f1", name: "FEGE Premium Sweatshirt", price: 30, imageUrl: "/images/sweatshirt.png", category: "Tops", href: "/collection" },
-  { id: "f2", name: "\u201cFEGE JUST DEY\u201d Tee", price: 45, imageUrl: "/images/round_neck.png", category: "Tops", href: "/collection" },
+  { id: "f2", name: "\u201cFEGE JUST DEY\u201d Tee", price: 55, imageUrl: "/images/round_neck.png", category: "Tops", href: "/collection" },
   { id: "f3", name: "PH Rhythm Windbreaker", price: 130, imageUrl: "", category: "Outerwear", href: "/collection" },
   { id: "f4", name: "Onyx Calm Confidence Cargo", price: 110, imageUrl: "", category: "Bottoms", href: "/collection" },
   { id: "f5", name: "Phantom Technical Zip-Up", price: 95, imageUrl: "", category: "Outerwear", href: "/collection" },

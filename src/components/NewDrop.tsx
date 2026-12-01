@@ -31,8 +31,12 @@ const TRACK_COLOURWAYS = [
 ];
 
 const MORE_NEW = [
+  { id: "n-pinstripe-shirt", name: "FEGE Originals Pinstripe Shirt — Red", price: 65, imageUrl: "/images/pinstripe-shirt-red.png", imagePosition: "center top" },
+  { id: "n-eclipse-shirt", name: "FEGE Originals “Eclipse” Shirt — Black", price: 60, imageUrl: "/images/eclipse-shirt-black.png", imagePosition: "center" },
+  { id: "n-rising-sun-shirt", name: "FEGE Originals “Rising Sun” Shirt — White", price: 60, imageUrl: "/images/rising-sun-shirt-white.png", imagePosition: "center" },
+  { id: "n-sakura-shirt", name: "FEGE Originals “Sakura” Shirt — White", price: 60, imageUrl: "/images/sakura-shirt-white.png", imagePosition: "center" },
   { ...SWEAT_JACKET, variants: SWEAT_JACKET_VARIANTS },
-  { id: "n-pamutation-tee", name: "Pamutation “No Light Today” Tee", price: 40, imageUrl: "/images/permutation.png", imagePosition: "center top" },
+  { id: "n-pamutation-tee", name: "Pamutation “No Light Today” Tee", price: 55, imageUrl: "/images/permutation.png", imagePosition: "center top" },
   { id: "n-jesus-piece", name: "The Jesus Piece Tank", price: 60, imageUrl: "/images/jesus-tank.png", imagePosition: "left center" },
 ];
 
@@ -164,6 +168,10 @@ export default function NewDrop() {
           {[0, 1].map((track) => (
             <div key={track} className="flex gap-10 shrink-0 pr-10 text-xl sm:text-2xl font-black font-syne uppercase tracking-tight text-white items-center">
               <span>NEW LISTINGS</span><span>✦</span>
+              <span>PINSTRIPE SHIRT</span><span>✦</span>
+              <span>ECLIPSE</span><span>✦</span>
+              <span>RISING SUN</span><span>✦</span>
+              <span>SAKURA</span><span>✦</span>
               <span>PINK TRACK</span><span>✦</span>
               <span>WHITE TRACK</span><span>✦</span>
               <span>SWEAT JACKET</span><span>✦</span>
