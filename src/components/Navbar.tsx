@@ -2,21 +2,12 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { useCart } from "@/context/CartContext";
+import { searchProducts, useShop } from "@/context/ShopContext";
 import SearchOverlay from "@/components/SearchOverlay";
-
-const ALL_PRODUCTS = [
-  { id: "f1", name: "FEGE Premium Sweatshirt", price: 55, category: "Tops", href: "/collection" },
-  { id: "f2", name: "“FEGE JUST DEY” Tee", price: 55, category: "Tops", href: "/collection" },
-  { id: "f3", name: "PH Rhythm Windbreaker", price: 130, category: "Outerwear", href: "/collection" },
-  { id: "f4", name: "Onyx Calm Confidence Cargo", price: 110, category: "Bottoms", href: "/collection" },
-  { id: "f5", name: "Phantom Technical Zip-Up", price: 95, category: "Outerwear", href: "/collection" },
-  { id: "f6", name: "Classic Culture Cap", price: 35, category: "Accessories", href: "/collection" },
-  { id: "f7", name: "Identity Street Socks", price: 15, category: "Accessories", href: "/collection" },
-  { id: "f8", name: "FEGE Heritage Varsity Jacket", price: 180, category: "Outerwear", href: "/collection" },
-];
 
 export default function Navbar() {
   const { cartCount, setIsCartOpen } = useCart();
+  const { products } = useShop();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [mobileSearchQuery, setMobileSearchQuery] = useState("");
@@ -38,12 +29,7 @@ export default function Navbar() {
   }, [isMobileMenuOpen]);
 
   // Filter products for mobile search
-  const mobileSearchResults = mobileSearchQuery.trim().length > 0
-    ? ALL_PRODUCTS.filter((p) =>
-        p.name.toLowerCase().includes(mobileSearchQuery.toLowerCase()) ||
-        p.category.toLowerCase().includes(mobileSearchQuery.toLowerCase())
-      )
-    : [];
+  const mobileSearchResults = searchProducts(products, mobileSearchQuery);
 
   return (
     <>
@@ -150,12 +136,12 @@ export default function Navbar() {
                 {mobileSearchResults.map((product) => (
                   <Link
                     key={product.id}
-                    href={product.href}
+                    href="/collection"
                     onClick={handleMobileLinkClick}
                     className="flex items-center justify-between p-1.5 hover:bg-white/5 rounded transition-colors text-[10px]"
                   >
                     <span className="font-sans font-bold text-white uppercase truncate max-w-[150px]">{product.name}</span>
-                    <span className="font-mono text-primary font-bold ml-2">${product.price}</span>
+                    <span className="font-mono text-primary font-bold ml-2">₦{product.price}K</span>
                   </Link>
                 ))}
               </div>

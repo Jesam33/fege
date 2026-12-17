@@ -1,10 +1,13 @@
 "use client";
 import Image from "next/image";
 import { useCart } from "@/context/CartContext";
+import { useShop } from "@/context/ShopContext";
+import { newOrderReference, openWhatsApp } from "@/lib/whatsapp";
 import { useEffect } from "react";
 
 export default function CartDrawer() {
   const { cart, cartTotal, cartCount, isCartOpen, setIsCartOpen, removeFromCart, updateQuantity, clearCart } = useCart();
+  const { settings } = useShop();
 
   // Close on ESC key
   useEffect(() => {
@@ -22,12 +25,18 @@ export default function CartDrawer() {
   }, [isCartOpen]);
 
   const handleWhatsAppCheckout = () => {
-    const phoneNumber = "2348146969660"; // replace with real number
+    const reference = newOrderReference();
     const itemLines = cart
       .map((item) => `• ${item.name} x${item.quantity} — ₦${(item.price * item.quantity).toLocaleString()}K`)
       .join("\n");
-    const message = `Hello FEGE, I'm ready to move different.\n\nHere's my order from the originals drop:\n\n${itemLines}\n\n─────────────────\nORDER TOTAL: ₦${cartTotal.toLocaleString()}K\n─────────────────\n\nLet's lock this in. Please let me know how to finalize checkout!`;
-    window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`, "_blank");
+    const message = `Hello FEGE, I'm ready to move different.\n\nOrder ref: ${reference}\n\nHere's my order from the originals drop:\n\n${itemLines}\n\n─────────────────\nORDER TOTAL: ₦${cartTotal.toLocaleString()}K\n─────────────────\n\nLet's lock this in. Please let me know how to finalize checkout!`;
+    openWhatsApp(settings.whatsapp, message, {
+      url: "/api/orders",
+      body: {
+        reference,
+        items: cart.map((item) => ({ product_id: item.productId, variant: item.variant, quantity: item.quantity })),
+      },
+    });
   };
 
   return (

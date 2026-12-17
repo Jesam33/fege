@@ -2,51 +2,34 @@
 import { useState } from "react";
 import Image from "next/image";
 import { useCart } from "@/context/CartContext";
+import { useShop } from "@/context/ShopContext";
+import { openWhatsApp } from "@/lib/whatsapp";
+import type { Product } from "@/lib/types";
 
-export interface ProductVariant {
-  label: string;
-  swatch: string;
-  imageUrl: string;
-  imagePosition?: string;
-}
-
-interface ProductCardProps {
-  id: string;
-  name: string;
-  price: number;
-  imageUrl: string;
-  isSoldOut?: boolean;
-  isNew?: boolean;
-  imagePosition?: string;
-  variants?: ProductVariant[];
-}
-
-export default function ProductCard({ id, name, price, imageUrl: baseImageUrl, isSoldOut = false, isNew = false, imagePosition: baseImagePosition, variants }: ProductCardProps) {
+export default function ProductCard({ product }: { product: Product }) {
+  const { id, name, price, isSoldOut, isNew, variants } = product;
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
   const [variantIndex, setVariantIndex] = useState(0);
-  const { addToCart, setIsCartOpen } = useCart();
+  const { addToCart } = useCart();
+  const { settings } = useShop();
 
-  const variant = variants?.[variantIndex];
-  const imageUrl = variant ? variant.imageUrl : baseImageUrl;
-  const imagePosition = variant ? variant.imagePosition : baseImagePosition;
+  const variant = variants[variantIndex];
+  const imageUrl = variant?.imageUrl || product.imageUrl;
+  const imagePosition = variant?.imagePosition || product.imagePosition;
 
   const increase = () => setQuantity((q) => q + 1);
   const decrease = () => setQuantity((q) => (q > 1 ? q - 1 : 1));
 
   const handleAddToCart = () => {
-    // Each variant is its own cart line so colours/fits don't merge
-    const cartId = variant ? `${id}-${variant.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}` : id;
-    const cartName = variant ? `${name} — ${variant.label}` : name;
-    addToCart({ id: cartId, name: cartName, price, imageUrl }, quantity);
+    addToCart(id, variant?.label ?? null, quantity);
     setAdded(true);
     setTimeout(() => setAdded(false), 1800);
   };
 
   const handleRestockRequest = () => {
-    const phoneNumber = "2348146969660";
     const message = `Hello FEGE, I want to request a restock for this sold-out item:\n\nItem: ${name}\n\nPlease add me to the waiting list and notify me as soon as it drops! Let's lock this in.`;
-    window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`, "_blank");
+    openWhatsApp(settings.whatsapp, message, { url: "/api/restocks", body: { productId: id } });
   };
 
   return (
@@ -74,8 +57,8 @@ export default function ProductCard({ id, name, price, imageUrl: baseImageUrl, i
             alt={name}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
-            style={imagePosition ? { objectPosition: imagePosition } : undefined}
-            className={`object-cover transition-transform duration-700 group-hover:scale-105 ${variants ? "animate-variant-in" : ""}`}
+            style={{ objectPosition: imagePosition }}
+            className={`object-cover transition-transform duration-700 group-hover:scale-105 ${variants.length > 0 ? "animate-variant-in" : ""}`}
           />
         ) : (
           <div className="absolute inset-0 bg-neutral-950 flex flex-col justify-between p-6 overflow-hidden select-none">
@@ -101,7 +84,7 @@ export default function ProductCard({ id, name, price, imageUrl: baseImageUrl, i
           <span className="text-base font-bold text-primary font-mono shrink-0">₦{price}K</span>
         </div>
         
-        {variants && (
+        {variants.length > 0 && (
           <div className="flex flex-col gap-2">
             <span className="text-xs text-muted uppercase tracking-wider font-bold font-mono">
               COLOUR: <span className="text-white">{variant?.label}</span>
@@ -142,7 +125,7 @@ export default function ProductCard({ id, name, price, imageUrl: baseImageUrl, i
         ) : (
           <>
             <div className="h-[26px] flex items-center">
-              <span className="text-[10px] text-primary/70 uppercase font-mono tracking-widest font-bold">// ARCHIVE DROPPED</span>
+              <span className="text-[10px] text-primary/70 uppercase font-mono tracking-widest font-bold">{"// ARCHIVE DROPPED"}</span>
             </div>
             <button 
               onClick={handleRestockRequest}

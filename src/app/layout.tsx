@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
 import { Syne, Space_Grotesk, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import CartDrawer from "@/components/CartDrawer";
-import { CartProvider } from "@/context/CartContext";
 
 const syne = Syne({
   variable: "--font-syne",
@@ -37,14 +33,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${syne.variable} ${spaceGrotesk.variable} ${geistMono.variable}`}>
-      <body>
-        <CartProvider>
-          <Navbar />
-          <main className="flex-1 flex flex-col">{children}</main>
-          <Footer />
-          <CartDrawer />
-        </CartProvider>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

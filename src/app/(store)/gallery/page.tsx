@@ -1,24 +1,13 @@
 import Image from "next/image";
-import Link from "next/link";
+import { getGallery } from "@/lib/data";
 
 export const metadata = {
   title: "Gallery | FEGE",
   description: "Exclusive streetwear lookbook and visual archive of FEGE, born in Port Harcourt.",
 };
 
-export default function GalleryPage() {
-  const galleryItems = [
-    { id: 1, src: "/images/img_1.png", colSpan: "col-span-1 lg:col-span-1", height: "h-[450px]", code: "FG-GB-01", tag: "PH ORIGIN", coordinates: "4.8156° N, 7.0498° E" },
-    { id: 2, src: "/images/img_2.png", colSpan: "col-span-1 lg:col-span-2", height: "h-[450px]", code: "FG-GB-02", tag: "MOVE DIFFERENT", coordinates: "PH STREET V.01" },
-    { id: 3, src: "/images/img_3.png", colSpan: "col-span-1 lg:col-span-2", height: "h-[500px]", code: "FG-GB-03", tag: "STREET IDENTITY", coordinates: "IDENTITY V.01" },
-    { id: 4, src: "/images/girls_top.png", colSpan: "col-span-1 lg:col-span-1", height: "h-[500px]", code: "FG-GB-04", tag: "CALM CONFIDENCE", coordinates: "CONFIDENCE SEED" },
-    { id: 5, src: "/images/img_5.png", colSpan: "col-span-1 lg:col-span-1", height: "h-[450px]", code: "FG-GB-05", tag: "WEARABLE CULTURE", coordinates: "CULTURE ARCHIVE" },
-    { id: 6, src: "/images/img_6.png", colSpan: "col-span-1 lg:col-span-2", height: "h-[450px]", code: "FG-GB-06", tag: "ENERGY. PRESENCE.", coordinates: "ENERGY V.01" },
-    { id: 7, src: "/images/sweatshirt.png", colSpan: "col-span-1 lg:col-span-2", height: "h-[400px]", code: "FG-GB-07", tag: "SIGNATURE TEXTURE", coordinates: "SWEATSHIRT V.01" },
-    { id: 8, src: "/images/hero_man_fege.png", colSpan: "col-span-1 lg:col-span-1", height: "h-[400px]", code: "FG-GB-08", tag: "ATTRACT ATTENTION", coordinates: "ATTRACT V.01" },
-    { id: 9, src: "/images/cotton_shirt.png", colSpan: "col-span-1 lg:col-span-1", height: "h-[400px]", code: "FG-GB-09", tag: "STREET CASUAL", coordinates: "COTTON V.01" },
-    { id: 10, src: "/images/two-piece.png", colSpan: "col-span-1 lg:col-span-2", height: "h-[400px]", code: "FG-GB-10", tag: "TWO PIECE ENERGY", coordinates: "SET V.01" }
-  ];
+export default async function GalleryPage() {
+  const galleryItems = await getGallery();
 
   return (
     <div className="w-full bg-background min-h-[calc(100vh-80px)] py-36 overflow-hidden">
@@ -42,12 +31,12 @@ export default function GalleryPage() {
           {galleryItems.map((item) => (
             <div 
               key={item.id} 
-              className={`${item.colSpan} ${item.height} rounded-2xl bg-neutral-950 border border-white/5 overflow-hidden relative group cursor-crosshair transition-all duration-500 hover:border-primary/40 hover:shadow-[0_0_40px_rgba(217,4,41,0.1)]`}
+              className={`col-span-1 ${item.isWide ? "lg:col-span-2" : ""} h-[450px] rounded-2xl bg-neutral-950 border border-white/5 overflow-hidden relative group cursor-crosshair transition-all duration-500 hover:border-primary/40 hover:shadow-[0_0_40px_rgba(217,4,41,0.1)]`}
             >
               {/* Image with extreme smooth zoom */}
               <Image 
-                src={item.src} 
-                alt={item.tag} 
+                src={item.imageUrl} 
+                alt={item.tag || "FEGE lookbook photo"} 
                 fill 
                 sizes="(max-width: 1024px) 100vw, (max-width: 1280px) 50vw, 33vw"
                 className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
@@ -61,7 +50,7 @@ export default function GalleryPage() {
 
               {/* Top technical coordinates */}
               <div className="absolute top-6 left-6 right-6 flex justify-between items-center z-20 opacity-0 group-hover:opacity-100 transform translate-y-[-10px] group-hover:translate-y-0 transition-all duration-500 font-mono text-[9px] text-white/50 tracking-widest uppercase">
-                <span>[{item.code}]</span>
+                <span>{item.code && `[${item.code}]`}</span>
                 <span className="text-primary font-bold">{item.coordinates}</span>
               </div>
 

@@ -4,9 +4,10 @@ import { useEffect, useRef } from "react";
 interface TrackScreenProps {
   screen: number;
   poster: string;
+  title: string;
 }
 
-export default function TrackScreen({ screen, poster }: TrackScreenProps) {
+export default function TrackScreen({ screen, poster, title }: TrackScreenProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -53,7 +54,7 @@ export default function TrackScreen({ screen, poster }: TrackScreenProps) {
       <div className="absolute inset-x-0 bottom-0 p-4 z-20">
         <span className="font-mono text-[9px] text-primary tracking-[0.2em] uppercase font-bold block mb-1">Screen 0{screen}</span>
         <h4 className="font-syne font-extrabold text-white text-sm uppercase leading-tight tracking-tight">
-          The Camo Track
+          {title}
         </h4>
         <span className="font-mono text-[8px] text-muted uppercase tracking-widest">V.02 / PH</span>
       </div>

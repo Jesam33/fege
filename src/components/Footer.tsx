@@ -18,7 +18,7 @@ export default function Footer() {
         {/* Links Column */}
         <div className="flex flex-col gap-4 md:items-center">
           <div>
-            <h4 className="font-mono text-[9px] font-bold uppercase tracking-[0.25em] text-white mb-4">// NAVIGATION</h4>
+            <h4 className="font-mono text-[9px] font-bold uppercase tracking-[0.25em] text-white mb-4">{"// NAVIGATION"}</h4>
             <div className="flex flex-col gap-2.5">
               <Link href="/" className="text-xs text-muted hover:text-primary transition-colors font-mono tracking-widest uppercase">HOME</Link>
               <Link href="/collection" className="text-xs text-muted hover:text-primary transition-colors font-mono tracking-widest uppercase">SHOP</Link>
@@ -30,7 +30,7 @@ export default function Footer() {
 
         {/* Newsletter Column */}
         <div className="flex flex-col gap-4">
-          <h4 className="font-mono text-[9px] font-bold uppercase tracking-[0.25em] text-white">// JOIN THE DROP LIST</h4>
+          <h4 className="font-mono text-[9px] font-bold uppercase tracking-[0.25em] text-white">{"// JOIN THE DROP LIST"}</h4>
           <p className="text-xs text-muted leading-relaxed max-w-xs">Subscribe to receive exclusive access to drops, notifications, and culture archives.</p>
           <div className="flex border border-white/10 rounded-lg overflow-hidden focus-within:border-primary transition-colors max-w-xs bg-neutral-950/40">
             <input 

@@ -1,21 +1,15 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import ProductCard from "@/components/ProductCard";
 import TrackScreen from "@/components/TrackScreen";
 import NewDrop from "@/components/NewDrop";
+import { getProducts, getSettings } from "@/lib/data";
 
-export default function Home() {
-  const featuredProducts = [
-    { id: "n-pinstripe-shirt", name: "FEGE Originals Pinstripe Shirt — Red", price: 65, imageUrl: "/images/pinstripe-shirt-red.png", imagePosition: "center top", isNew: true },
-    { id: "n-fege-shirt", name: "FEGE Originals Collar Shirt", price: 55, imageUrl: "/images/fege-shirt.png", imagePosition: "left center", isNew: true },
-    { id: "f8", name: "FEGE Indigenous Camo Track", price: 130, imageUrl: "/images/fege-track-1.jpg" },
-    { id: "f1", name: "FEGE Premium Sweatshirt", price: 55, imageUrl: "/images/sweatshirt.png" },
-    { id: "f2", name: "“FEGE JUST DEY” Tee", price: 55, imageUrl: "/images/round_neck.png" },
-    { id: "f7", name: "FEGE Girls Crop Top", price: 55, imageUrl: "/images/girls_top.png" },
-
-    { id: "f5", name: "FEGE Street Casual Cotton Shirt", price: 55, imageUrl: "/images/cotton_shirt.png" },
-    { id: "f6", name: "FEGE Street Casual Pants", price: 55, imageUrl: "/images/two-piece.png" },
-  ];
+export default async function Home() {
+  const [products, settings] = await Promise.all([getProducts(), getSettings()]);
+  const featuredProducts = products.filter((p) => p.isFeatured);
+  const [filmBefore, filmAfter] = splitAround(settings.filmTitle, settings.filmTitleRed);
 
   return (
     <div className="w-full bg-background overflow-hidden">
@@ -25,15 +19,15 @@ export default function Home() {
         {/* Left Sidebar Fixed for Hero */}
         <div className="hidden lg:flex absolute left-0 top-0 h-full w-24 flex-col items-center justify-center gap-8 border-r border-border/20 z-30 bg-background/50 backdrop-blur-sm">
           {/* Facebook */}
-          <Link href="#" className="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center hover:bg-primary hover:text-white transition-all shadow-md">
+          <Link href={settings.facebook || "#"} target={settings.facebook ? "_blank" : undefined} rel="noopener noreferrer" aria-label="Facebook" className="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center hover:bg-primary hover:text-white transition-all shadow-md">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
           </Link>
           {/* Instagram */}
-          <Link href="#" className="w-10 h-10 rounded-full flex items-center justify-center text-muted hover:text-white transition-all">
+          <Link href={settings.instagram || "#"} target={settings.instagram ? "_blank" : undefined} rel="noopener noreferrer" aria-label="Instagram" className="w-10 h-10 rounded-full flex items-center justify-center text-muted hover:text-white transition-all">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
           </Link>
           {/* Twitter */}
-          <Link href="#" className="w-10 h-10 rounded-full flex items-center justify-center text-muted hover:text-white transition-all">
+          <Link href={settings.twitter || "#"} target={settings.twitter ? "_blank" : undefined} rel="noopener noreferrer" aria-label="Twitter" className="w-10 h-10 rounded-full flex items-center justify-center text-muted hover:text-white transition-all">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
           </Link>
         </div> 
@@ -44,7 +38,7 @@ export default function Home() {
           {/* Left Text */}
           <div className="flex-1 flex flex-col justify-center pt-12 lg:pt-0">
             <span className="font-mono text-xs text-primary uppercase tracking-[0.3em] bg-primary/10 border border-primary/20 px-3.5 py-1.5 rounded-full inline-block w-max mb-6">
-              V.01 DROP // ORIGINALS
+              {settings.heroLabel}
             </span>
 
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white/80 font-syne tracking-[0.15em] uppercase">
@@ -57,12 +51,12 @@ export default function Home() {
             
             
             <p className="text-muted max-w-md text-sm lg:text-base mb-8 leading-relaxed font-sans tracking-wide">
-              FEGE isn&apos;t just a word. It&apos;s a feeling. Inspired by the rhythm of Port Harcourt street culture and elevated with luxury streetwear aesthetics.
+              {settings.heroText}
             </p>
 
             <div className="flex flex-col gap-1.5 mb-10 border-l-2 border-primary pl-4">
-              <span className="text-white font-mono text-xs uppercase tracking-widest font-bold">PUT ON THE FITTING SHIRT.</span>
-              <span className="text-muted font-mono text-[10px] uppercase tracking-widest">PUT ON FEGE. WELCOME TO THE CULTURE.</span>
+              <span className="text-white font-mono text-xs uppercase tracking-widest font-bold">{settings.heroLine1}</span>
+              <span className="text-muted font-mono text-[10px] uppercase tracking-widest">{settings.heroLine2}</span>
             </div>
 
             <div>
@@ -192,37 +186,21 @@ export default function Home() {
       {/* Street Code Infinite Marquee */}
       <section className="relative w-full overflow-hidden py-10 bg-black border-y border-white/5 select-none z-20">
         <div className="flex w-max animate-marquee">
-          {/* Track 1 */}
-          <div className="flex gap-16 shrink-0 pr-16 text-4xl sm:text-6xl font-black font-syne uppercase tracking-tighter text-white/20 items-center">
-            <span>FEGE JUST DEY</span>
-            <span className="w-3 h-3 rounded-full bg-primary shrink-0"></span>
-            <span className="text-stroke-white">BORN IN PORT HARCOURT</span>
-            <span className="w-3 h-3 rounded-full bg-primary shrink-0"></span>
-            <span>CALM CONFIDENCE</span>
-            <span className="w-3 h-3 rounded-full bg-primary shrink-0"></span>
-            <span className="text-stroke-primary">WEARABLE CULTURE</span>
-            <span className="w-3 h-3 rounded-full bg-primary shrink-0"></span>
-            <span>ENERGY. PRESENCE.</span>
-            <span className="w-3 h-3 rounded-full bg-primary shrink-0"></span>
-          </div>
-          {/* Track 2 */}
-          <div className="flex gap-16 shrink-0 pr-16 text-4xl sm:text-6xl font-black font-syne uppercase tracking-tighter text-white/20 items-center">
-            <span>FEGE JUST DEY</span>
-            <span className="w-3 h-3 rounded-full bg-primary shrink-0"></span>
-            <span className="text-stroke-white">BORN IN PORT HARCOURT</span>
-            <span className="w-3 h-3 rounded-full bg-primary shrink-0"></span>
-            <span>CALM CONFIDENCE</span>
-            <span className="w-3 h-3 rounded-full bg-primary shrink-0"></span>
-            <span className="text-stroke-primary">WEARABLE CULTURE</span>
-            <span className="w-3 h-3 rounded-full bg-primary shrink-0"></span>
-            <span>ENERGY. PRESENCE.</span>
-            <span className="w-3 h-3 rounded-full bg-primary shrink-0"></span>
-          </div>
+          {[0, 1].map((track) => (
+            <div key={track} aria-hidden={track === 1} className="flex gap-16 shrink-0 pr-16 text-4xl sm:text-6xl font-black font-syne uppercase tracking-tighter text-white/20 items-center">
+              {settings.marquee.map((phrase, i) => (
+                <Fragment key={i}>
+                  <span className={["", "text-stroke-white", "", "text-stroke-primary"][i % 4]}>{phrase}</span>
+                  <span className="w-3 h-3 rounded-full bg-primary shrink-0"></span>
+                </Fragment>
+              ))}
+            </div>
+          ))}
         </div>
       </section>
 
       {/* New Release Drop Banner */}
-      <section className="relative w-full pt-16 md:pt-24 pb-14 md:pb-20 bg-black border-b border-white/5 overflow-hidden z-10">
+      {settings.bannerShow && <section className="relative w-full pt-16 md:pt-24 pb-14 md:pb-20 bg-black border-b border-white/5 overflow-hidden z-10">
         {/* faint camo glow backdrop */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-primary/5 rounded-full blur-[140px] pointer-events-none"></div>
 
@@ -231,14 +209,14 @@ export default function Home() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
             <div>
               <span className="font-mono text-xs text-primary uppercase tracking-[0.3em] font-bold bg-primary/10 border border-primary/20 px-3.5 py-1.5 rounded-full inline-block w-max mb-6">
-                [ NEW RELEASE // V.02 DROP ]
+                {settings.bannerLabel}
               </span>
               <h2 className="text-4xl sm:text-5xl lg:text-7xl font-black font-syne tracking-tighter uppercase text-white leading-none">
-                FEGE Indigenous<br />
-                <span className="text-primary">Camo Track</span>
+                {settings.bannerTitle}<br />
+                <span className="text-primary">{settings.bannerTitleRed}</span>
               </h2>
               <p className="text-muted max-w-xl mt-6 text-sm md:text-base leading-relaxed font-sans tracking-wide">
-                The drop is here. Indigenous camo engineered for the streets — every screen, every frame, running the same wave. This is the blockbuster debut of the track.
+                {settings.bannerText}
               </p>
             </div>
             <div className="flex items-center gap-4">
@@ -252,12 +230,12 @@ export default function Home() {
           <div className="flex lg:grid lg:grid-cols-5 gap-4 md:gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth lg:overflow-visible px-6 lg:px-0 -mx-6 lg:mx-0 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {[1, 2, 3, 4, 5].map((screen) => (
               <div key={screen} className={`w-[80vw] sm:w-[55vw] lg:w-auto shrink-0 snap-center lg:shrink ${screen === 3 ? "lg:-translate-y-6" : ""}`}>
-                <TrackScreen screen={screen} poster={`/images/fege-track-${screen}.jpg`} />
+                <TrackScreen screen={screen} poster={`/images/fege-track-${screen}.jpg`} title={settings.filmTitle} />
               </div>
             ))}
           </div>
         </div>
-      </section>
+      </section>}
 
       {/* New Listings — Track Colourways + New Pieces */}
       <NewDrop />
@@ -310,7 +288,7 @@ export default function Home() {
       </section>
 
       {/* Cinema Full-Bleed Video */}
-      <section className="relative w-full h-[70vh] md:h-[90vh] overflow-hidden border-b border-white/5 z-10">
+      {settings.filmShow && <section className="relative w-full h-[70vh] md:h-[90vh] overflow-hidden border-b border-white/5 z-10">
         <video
           src="/images/fege-track-video.mp4"
           autoPlay
@@ -324,13 +302,13 @@ export default function Home() {
 
         <div className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-6">
           <span className="font-mono text-[10px] md:text-xs text-primary uppercase tracking-[0.3em] font-bold bg-black/60 border border-primary/30 px-4 py-2 rounded-full">
-            [ FEGE PICTURES PRESENTS ]
+            {settings.filmLabel}
           </span>
           <h3 className="text-5xl md:text-8xl font-black font-syne uppercase text-white tracking-tighter leading-none mt-6">
-            The <span className="text-primary">Camo</span> Track
+            {filmBefore}<span className="text-primary">{settings.filmTitleRed}</span>{filmAfter}
           </h3>
           <p className="text-muted text-sm md:text-base max-w-xl mt-6 leading-relaxed font-sans tracking-wide">
-            One fabric. One fit. Indigenous camo straight from the culture. Watch the drop film, then lock your fit.
+            {settings.filmText}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4 mt-10">
             <Link href="/collection" className="bg-primary hover:bg-primary-hover text-white px-8 py-4 text-sm font-bold uppercase tracking-widest inline-flex items-center gap-3 transition-all hover:-translate-y-1 shadow-lg shadow-primary/20">
@@ -342,10 +320,10 @@ export default function Home() {
             </span>
           </div>
         </div>
-      </section>
+      </section>}
 
       {/* Featured Section */}
-      <section className="py-32 bg-card relative z-10">
+      {featuredProducts.length > 0 && <section className="py-32 bg-card relative z-10">
         <div className="container mx-auto px-6">
           <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
             <div>
@@ -358,11 +336,17 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 w-full">
             {featuredProducts.map((product) => (
-              <ProductCard key={product.id} {...product} />
+              <ProductCard key={product.id} product={product} />
             ))}
           </div>
         </div>
-      </section>
+      </section>}
     </div>
   );
+}
+
+// "The Camo Track" + "Camo" -> ["The ", " Track"], so the middle can be red.
+function splitAround(text: string, highlight: string): [string, string] {
+  const at = highlight ? text.indexOf(highlight) : -1;
+  return at < 0 ? [text + (highlight ? " " : ""), ""] : [text.slice(0, at), text.slice(at + highlight.length)];
 }
